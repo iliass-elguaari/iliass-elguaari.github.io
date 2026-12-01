@@ -454,9 +454,11 @@ const API_ROUTES = [
   { status: "200 OK", ok: true, body: "[\n  " + LISTING_1 + "\n]", test: "getFiltersByMaxRent()" },
   { status: "200 OK", ok: true, body: LISTING_1, test: "getByIdReturnsListing()" },
   { status: "404 Not Found", ok: false, body: null, test: "getByIdReturns404WhenMissing()" },
-  { status: "200 OK", ok: true, request: '{ "address": "75 Laurier Ave E", "monthlyRent": 950, "bedrooms": 1 }', body: LISTING_1, test: "postSavesListing()" },
-  { status: "400 Bad Request", ok: false, request: '{ "address": "Nowhere", "monthlyRent": -5, "bedrooms": 1 }', body: null, test: "postRejectsNegativeRent()" },
-  { status: "204 No Content", ok: true, body: null, test: "deleteRemovesListing()" }
+  { status: "201 Created", ok: true, request: '{ "address": "75 Laurier Ave E", "monthlyRent": 950, "bedrooms": 1 }', body: '// Location: http://localhost:8080/listings/7\n{ "id": 7, "address": "75 Laurier Ave E", "monthlyRent": 950, "bedrooms": 1 }', test: "postCreatesListingAndPointsToIt()" },
+  { status: "400 Bad Request", ok: false, request: '{ "address": "Nowhere", "monthlyRent": -5, "bedrooms": 1 }', body: '{ "errors": { "monthlyRent": "monthlyRent cannot be negative" } }', test: "postRejectsNegativeRent()" },
+  { status: "204 No Content", ok: true, body: null, test: "deleteRemovesListing()" },
+  { status: "200 OK", ok: true, body: "[\n  " + LISTING_2 + "\n]", test: "getWithRentRangeUsesFilteredQuery()" },
+  { status: "400 Bad Request", ok: false, body: '{ "errors": { "minRent": "minRent cannot be more than maxRent" } }', test: "getRejectsMinRentAboveMaxRent()" }
 ];
 
 function initApi() {
