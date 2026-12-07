@@ -458,7 +458,8 @@ const API_ROUTES = [
   { status: "400 Bad Request", ok: false, request: '{ "address": "Nowhere", "monthlyRent": -5, "bedrooms": 1 }', body: '{ "errors": { "monthlyRent": "monthlyRent cannot be negative" } }', test: "postRejectsNegativeRent()" },
   { status: "204 No Content", ok: true, body: null, test: "deleteRemovesListing()" },
   { status: "200 OK", ok: true, body: "[\n  " + LISTING_2 + "\n]", test: "getWithRentRangeUsesFilteredQuery()" },
-  { status: "400 Bad Request", ok: false, body: '{ "errors": { "minRent": "minRent cannot be more than maxRent" } }', test: "getRejectsMinRentAboveMaxRent()" }
+  { status: "400 Bad Request", ok: false, body: '{ "errors": { "minRent": "minRent cannot be more than maxRent" } }', test: "getRejectsMinRentAboveMaxRent()" },
+  { status: "200 OK", ok: true, body: '{\n  "count": 3,\n  "minRent": 900,\n  "maxRent": 1400,\n  "averageRent": 1083.33\n}', test: "statsSummarizeTheMatchingRents()" }
 ];
 
 function initApi() {
