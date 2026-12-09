@@ -254,6 +254,8 @@ a.chip:hover { border-color: var(--brand); }
   color: var(--muted);
 }
 .pill--concept { border-color: var(--signal); color: var(--signal-text); }
+.pill--feature { border-color: var(--signal); background: rgba(255, 200, 61, .12); color: var(--signal-text); font-weight: 700; text-decoration: none; }
+.pill--feature:hover, .pill--feature:focus-visible { background: var(--signal); color: var(--signal-ink); }
 
 .note { font-size: .92rem; color: var(--muted); }
 
@@ -2414,15 +2416,19 @@ a.chip:hover { border-color: var(--brand); background: color-mix(in srgb, var(--
   z-index: 4;
   align-self: flex-start;
   margin-top: 2px;
+  padding: 2px 9px;
+  border: 1px solid var(--signal);
+  border-radius: 999px;
+  background: rgba(255, 200, 61, .12);
+  color: var(--signal-text);
   font-family: var(--font-label);
-  font-weight: 600;
-  font-size: .78rem;
+  font-weight: 700;
+  font-size: .8rem;
   letter-spacing: .06em;
   text-transform: uppercase;
-  color: var(--signal-text);
   text-decoration: none;
 }
-.pcard-feature:hover, .pcard-feature:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.pcard-feature:hover, .pcard-feature:focus-visible { background: var(--signal); color: var(--signal-ink); }
 .pcard-tags { display: flex; flex-wrap: wrap; gap: 6px; max-height: 24px; overflow: hidden; margin: 4px 0 0; padding: 0; list-style: none; }
 .pcard-tags li { padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; font-family: var(--font-mono); font-size: .72rem; color: var(--muted); }
 .pcard-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 8px; }
