@@ -459,7 +459,9 @@ const API_ROUTES = [
   { status: "204 No Content", ok: true, body: null, test: "deleteRemovesListing()" },
   { status: "200 OK", ok: true, body: "[\n  " + LISTING_2 + "\n]", test: "getWithRentRangeUsesFilteredQuery()" },
   { status: "400 Bad Request", ok: false, body: '{ "errors": { "minRent": "minRent cannot be more than maxRent" } }', test: "getRejectsMinRentAboveMaxRent()" },
-  { status: "200 OK", ok: true, body: '{\n  "count": 3,\n  "minRent": 900,\n  "maxRent": 1400,\n  "averageRent": 1083.33\n}', test: "statsSummarizeTheMatchingRents()" }
+  { status: "200 OK", ok: true, body: '{\n  "count": 3,\n  "minRent": 900,\n  "maxRent": 1400,\n  "averageRent": 1083.33\n}', test: "statsSummarizeTheMatchingRents()" },
+  { status: "200 OK", ok: true, request: '{ "monthlyRent": 1000 }', body: '{ "id": 1, "address": "75 Laurier Ave E", "monthlyRent": 1000, "bedrooms": 1 }', test: "patchChangesOnlyTheFieldsSent()" },
+  { status: "400 Bad Request", ok: false, request: '{ "address": "", "monthlyRent": -5 }', body: '{\n  "errors": {\n    "address": "address is required",\n    "monthlyRent": "monthlyRent cannot be negative"\n  }\n}', test: "patchUsesTheSameRulesAsPostAndSavesNothingWhenWrong()" }
 ];
 
 function initApi() {
