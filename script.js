@@ -22,8 +22,8 @@ const PAGE_TEXT = {
 // Every fact comes from the page itself.
 const CHAPTERS = [
   { id: "projects",   en: "Projects",   fr: "Projets",
-    factEn: "Five projects: three of my own and two from my uOttawa courses. Each one opens a demo.",
-    factFr: "Cinq projets : trois personnels et deux de mes cours à l'Université d'Ottawa. Chacun ouvre une démo." },
+    factEn: "Six projects: four of my own, including a uORover arm prototype, and two from my uOttawa courses. Each one opens a demo.",
+    factFr: "Six projets : quatre personnels, dont un prototype pour le bras d'uORover, et deux de mes cours à l'Université d'Ottawa. Chacun ouvre une démo." },
   { id: "next",       en: "Now & next", fr: "Maintenant et ensuite",
     factEn: "Now: Software Developer at Next Room. In January 2027 I start at Statistics Canada.",
     factFr: "En ce moment : développeur logiciel chez Next Room. En janvier 2027, je commence chez Statistique Canada." },
@@ -766,11 +766,12 @@ function markSpotCards() {
 
 // ---------- 13. Project grid and viewer: every project on one screen, details open on top ----------
 
-const LEVEL_ORDER = ["scoutiq", "trippilot", "listings", "studyhub", "logic"];
+const LEVEL_ORDER = ["scoutiq", "trippilot", "listings", "uorover-jog", "studyhub", "logic"];
 const LEVEL_NAMES = {
   scoutiq: { en: "ScoutIQ", fr: "ScoutIQ" },
   listings: { en: "Listings API", fr: "Listings API" },
   trippilot: { en: "TripPilot AI", fr: "TripPilot AI" },
+  "uorover-jog": { en: "Joystick Jog Controller", fr: "Contrôle au joystick" },
   studyhub: { en: "StudyHub", fr: "StudyHub" },
   logic: { en: "4-Bit Logic System", fr: "Système logique 4 bits" }
 };
@@ -1327,7 +1328,7 @@ const ACHIEVEMENTS = [
   { id: "organizer",  icon: "✓",  en: "Organized",     fr: "Organisé",          hintEn: "Add a task in StudyHub.",                 hintFr: "Ajoutez une tâche dans StudyHub." },
   { id: "validator",  icon: "⚠",  en: "Edge case",     fr: "Cas limite",        hintEn: "Trip StudyHub's validation.",             hintFr: "Déclenchez la validation de StudyHub." },
   { id: "engineer",   icon: "⚡", en: "Bit flipper",   fr: "Basculeur de bits", hintEn: "Flip a bit on the 4-bit ALU.",            hintFr: "Basculez un bit de l'UAL 4 bits." },
-  { id: "explorer",   icon: "🗺", en: "Explorer",      fr: "Explorateur",       hintEn: "Open all 5 projects.",                    hintFr: "Ouvrez les 5 projets." },
+  { id: "explorer",   icon: "🗺", en: "Explorer",      fr: "Explorateur",       hintEn: "Open all 6 projects.",                    hintFr: "Ouvrez les 6 projets." },
   { id: "dj",         icon: "🎧", en: "Sound check",   fr: "Test de son",       hintEn: "Turn on the music.",                      hintFr: "Activez la musique." },
   { id: "fulltime",   icon: "🏆", en: "Full time",     fr: "Fin du match",      hintEn: "Unlock all 7 chapters.",                  hintFr: "Débloquez les 7 chapitres." }
 ];
@@ -1440,6 +1441,79 @@ function burst(origin, count) {
   }
 }
 
+// ---------- 17b. uORover joystick jog controller: a browser copy of the ESP32 loop() ----------
+
+function initJog() {
+  const box = document.querySelector(".jog");
+  if (!box) return;
+  const CENTER = 1835, LOW = 1635, HIGH = 2035, LIMIT = 1024;
+  const SEQ = [[1, 1, 0, 0], [0, 1, 1, 0], [0, 0, 1, 1], [1, 0, 0, 1]];
+  const input = box.querySelector('[data-jog="input"]');
+  const arm = box.querySelector(".jog-arm");
+  const angleOut = box.querySelector('[data-jog="angle"]');
+  const xOut = box.querySelector('[data-jog="x"]');
+  const stateOut = box.querySelector('[data-jog="state"]');
+  const serial = box.querySelector('[data-jog="serial"]');
+  const coils = [...box.querySelectorAll(".jog-coils li")];
+  const map = (x, a, b, c, d) => Math.trunc((x - a) * (d - c) / (b - a) + c); // Arduino map(): integer math
+  let x = CENTER, step = 0, position = 0, wait = 0, clock = 0, lastPrint = 0, last = 0, lines = [], running = false, held = false;
+
+  function print(text) {
+    lines.push(text);
+    if (lines.length > 7) lines.shift();
+    serial.textContent = lines.join("\n");
+  }
+  function render() {
+    const angle = position * 360 / 2048;
+    arm.setAttribute("transform", "rotate(" + angle + ")");
+    angleOut.textContent = angle.toFixed(1) + "°";
+    xOut.textContent = x;
+    const atLimit = (x > HIGH && position >= LIMIT) || (x < LOW && position <= -LIMIT);
+    stateOut.textContent = x > HIGH ? (atLimit ? "RIGHT · +180° LIMIT" : "RIGHT") : x < LOW ? (atLimit ? "LEFT · −180° LIMIT" : "LEFT") : "STOP";
+    coils.forEach((li, i) => li.classList.toggle("is-on", SEQ[step][i] === 1));
+  }
+  // One pass of loop(): returns how long the ESP32 would delay() before the next pass.
+  function loopOnce() {
+    if (x > HIGH && position < LIMIT) {
+      step = (step + 1) % 4; position++;
+      return map(x, HIGH, 4095, 20, 2);
+    }
+    if (x < LOW && position > -LIMIT) {
+      step = (step + 3) % 4; position--;
+      return map(x, LOW, 0, 20, 2);
+    }
+    return 3;
+  }
+  function frame(now) {
+    const dt = Math.min(now - last, 100);
+    last = now;
+    wait -= dt;
+    while (wait <= 0) wait += loopOnce();
+    clock += dt;
+    if (clock - lastPrint > 200) { print((position * 360 / 2048).toFixed(2)); lastPrint = clock; }
+    render();
+    if (running) requestAnimationFrame(frame);
+  }
+  function start() {
+    if (running) return;
+    running = true;
+    last = performance.now();
+    requestAnimationFrame(frame);
+  }
+  input.addEventListener("input", () => { x = Number(input.value); start(); award("engineer"); });
+  input.addEventListener("pointerdown", () => { held = true; });
+  const release = () => { if (!held) return; held = false; x = CENTER; input.value = CENTER; render(); };
+  input.addEventListener("pointerup", release);
+  input.addEventListener("pointercancel", release);
+  box.querySelector('[data-jog="zero"]').addEventListener("click", () => { position = 0; print("Zero set"); render(); });
+  // Only run the loop while the project is on screen.
+  new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) start(); else running = false; });
+  }).observe(box);
+  print("0.00");
+  render();
+}
+
 // ---------- 18. Start ----------
 
 function init() {
@@ -1458,6 +1532,7 @@ function init() {
   initCodeReaders();
   initStudyHub();
   initAlu();
+  initJog();
   markSpotCards();
   initProgress();
   initChapters();

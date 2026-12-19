@@ -3482,3 +3482,46 @@ html.gate-open { overflow: hidden; }
 .pgroup[hidden] { display: none; }
 .pgroup-title { font-size: 1.05rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--signal); }
 .pgroup-sub { margin: 4px 0 14px; font-size: .92rem; color: var(--muted); }
+
+/* ---------- uORover joystick jog controller ---------- */
+.level-art--uorover { background: linear-gradient(150deg, #0E1E33, #1E3F66); }
+.jog {
+  margin: 0;
+  padding: 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: #0A1220;
+  color: #E3ECF7;
+  box-shadow: var(--shadow-lg);
+}
+.jog figcaption { color: rgba(227, 236, 247, .6); text-align: left; }
+.jog-head { margin: 0 0 10px; font-family: var(--font-label); font-weight: 600; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: #8EC5FF; }
+.jog-dial { position: relative; width: min(220px, 70%); margin: 0 auto 10px; }
+.jog-dial svg { display: block; width: 100%; height: auto; }
+.jog-ring { fill: rgba(142, 197, 255, .05); stroke: rgba(142, 197, 255, .35); stroke-width: 2; stroke-dasharray: 3 5; }
+.jog-limit { stroke: #FF6B6B; stroke-width: 4; stroke-linecap: round; }
+.jog-arm rect { fill: #8EC5FF; }
+.jog-arm circle { fill: #0A1220; stroke: #8EC5FF; stroke-width: 4; }
+.jog-zero { fill: rgba(227, 236, 247, .6); font: 600 11px var(--font-mono); }
+.jog-angle { position: absolute; right: -8px; bottom: 6px; font-family: var(--font-mono); font-weight: 800; font-size: 1.1rem; color: #FFC83D; }
+.jog-stick { display: block; margin-bottom: 10px; }
+.jog-lab { display: block; margin-bottom: 6px; font-family: var(--font-mono); font-size: .78rem; color: rgba(227, 236, 247, .8); }
+.jog-lab b { color: #FFC83D; }
+.jog-stick input { width: 100%; accent-color: #8EC5FF; cursor: grab; }
+.jog-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.jog-coils { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.jog-coils li { padding: 4px 8px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 6px; font: 700 .7rem var(--font-mono); color: rgba(227, 236, 247, .5); }
+.jog-coils li.is-on { background: #FF6B6B; border-color: #FF6B6B; color: #1A0505; box-shadow: 0 0 10px rgba(255, 107, 107, .6); }
+.jog-row button {
+  min-height: 36px; padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, .14); border-radius: 8px;
+  background: rgba(255, 255, 255, .04); color: inherit;
+  font-family: var(--font-label); font-size: .9rem; letter-spacing: .06em; text-transform: uppercase; cursor: pointer;
+}
+.jog-row button:hover { border-color: #8EC5FF; }
+.jog :focus-visible { outline: 3px solid #FFC83D; outline-offset: 2px; }
+.jog-serial {
+  height: 9.6em; margin: 0 0 12px; padding: 8px 10px; overflow: hidden;
+  border-radius: 8px; background: #03070D; border: 1px solid rgba(255, 255, 255, .08);
+  font: .75rem/1.2 var(--font-mono); color: #7DE3AE; white-space: pre;
+}
