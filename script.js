@@ -960,6 +960,7 @@ function markPlayed(id) {
 // ---------- 14. Code reader: file tabs, line numbers, light syntax colours ----------
 
 const KEYWORDS = {
+  cpp: "const int long float double void unsigned char bool if else for while do return switch case break continue true false HIGH LOW OUTPUT INPUT INPUT_PULLUP include",
   java: "public private protected static final class interface extends implements new return if else for while do switch case break continue throw throws try catch finally void int long double boolean char byte short float null true false this super import package",
   python: "def return if elif else for while in not and or is None True False import from as try except finally raise with class pass break continue lambda yield global",
   js: "const let var function return if else for while do switch case break continue new typeof instanceof null undefined true false this class import export default try catch finally throw of in"
@@ -1448,40 +1449,56 @@ function initJog() {
   if (!box) return;
   const CENTER = 1835, LOW = 1635, HIGH = 2035, LIMIT = 1024;
   const SEQ = [[1, 1, 0, 0], [0, 1, 1, 0], [0, 0, 1, 1], [1, 0, 0, 1]];
-  const input = box.querySelector('[data-jog="input"]');
+  const $ = (k) => box.querySelector('[data-jog="' + k + '"]');
+  const input = $("input");
   const arm = box.querySelector(".jog-arm");
-  const angleOut = box.querySelector('[data-jog="angle"]');
-  const xOut = box.querySelector('[data-jog="x"]');
-  const stateOut = box.querySelector('[data-jog="state"]');
-  const serial = box.querySelector('[data-jog="serial"]');
+  const out = { angle: $("angle"), x: $("x"), state: $("state"), wait: $("wait"), speed: $("speed"), pos: $("pos") };
+  const serial = $("serial");
   const coils = [...box.querySelectorAll(".jog-coils li")];
+
+  // Tick marks every 22.5°, bigger every 90°.
+  const ticks = box.querySelector(".jog-ticks");
+  for (let d = 0; d < 360; d += 22.5) {
+    const r = (d - 90) * Math.PI / 180, major = d % 90 === 0;
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    line.setAttribute("x1", Math.cos(r) * (major ? 78 : 84)); line.setAttribute("y1", Math.sin(r) * (major ? 78 : 84));
+    line.setAttribute("x2", Math.cos(r) * 92); line.setAttribute("y2", Math.sin(r) * 92);
+    if (major) line.setAttribute("class", "major");
+    ticks.append(line);
+  }
+
   const map = (x, a, b, c, d) => Math.trunc((x - a) * (d - c) / (b - a) + c); // Arduino map(): integer math
-  let x = CENTER, step = 0, position = 0, wait = 0, clock = 0, lastPrint = 0, last = 0, lines = [], running = false, held = false;
+  let x = CENTER, step = 0, position = 0, wait = 0, clock = 0, lastPrint = 0, last = 0, running = false, held = false;
+  const lines = [];
 
   function print(text) {
     lines.push(text);
-    if (lines.length > 7) lines.shift();
+    if (lines.length > 6) lines.shift();
     serial.textContent = lines.join("\n");
+  }
+  function waitFor(v) {
+    if (v > HIGH) return map(v, HIGH, 4095, 20, 2);
+    if (v < LOW) return map(v, LOW, 0, 20, 2);
+    return 0;
   }
   function render() {
     const angle = position * 360 / 2048;
     arm.setAttribute("transform", "rotate(" + angle + ")");
-    angleOut.textContent = angle.toFixed(1) + "°";
-    xOut.textContent = x;
+    out.angle.textContent = (angle > 0 ? "+" : "") + angle.toFixed(1);
+    out.x.textContent = x;
+    out.pos.textContent = position;
     const atLimit = (x > HIGH && position >= LIMIT) || (x < LOW && position <= -LIMIT);
-    stateOut.textContent = x > HIGH ? (atLimit ? "RIGHT · +180° LIMIT" : "RIGHT") : x < LOW ? (atLimit ? "LEFT · −180° LIMIT" : "LEFT") : "STOP";
+    box.classList.toggle("is-limit", atLimit);
+    out.state.textContent = atLimit ? "LIMIT" : x > HIGH ? "RIGHT" : x < LOW ? "LEFT" : "STOP";
+    const w = waitFor(x);
+    out.wait.textContent = w && !atLimit ? w + " ms" : "—";
+    out.speed.textContent = w && !atLimit ? Math.round(1000 / w * 360 / 2048) + " °/s" : "0 °/s";
     coils.forEach((li, i) => li.classList.toggle("is-on", SEQ[step][i] === 1));
   }
   // One pass of loop(): returns how long the ESP32 would delay() before the next pass.
   function loopOnce() {
-    if (x > HIGH && position < LIMIT) {
-      step = (step + 1) % 4; position++;
-      return map(x, HIGH, 4095, 20, 2);
-    }
-    if (x < LOW && position > -LIMIT) {
-      step = (step + 3) % 4; position--;
-      return map(x, LOW, 0, 20, 2);
-    }
+    if (x > HIGH && position < LIMIT) { step = (step + 1) % 4; position++; return waitFor(x); }
+    if (x < LOW && position > -LIMIT) { step = (step + 3) % 4; position--; return waitFor(x); }
     return 3;
   }
   function frame(now) {
@@ -1500,12 +1517,15 @@ function initJog() {
     last = performance.now();
     requestAnimationFrame(frame);
   }
-  input.addEventListener("input", () => { x = Number(input.value); start(); award("engineer"); });
+  function setX(v) { x = v; input.value = v; start(); render(); award("engineer"); }
+
+  input.addEventListener("input", () => setX(Number(input.value)));
   input.addEventListener("pointerdown", () => { held = true; });
-  const release = () => { if (!held) return; held = false; x = CENTER; input.value = CENTER; render(); };
+  const release = () => { if (!held) return; held = false; setX(CENTER); };
   input.addEventListener("pointerup", release);
   input.addEventListener("pointercancel", release);
-  box.querySelector('[data-jog="zero"]').addEventListener("click", () => { position = 0; print("Zero set"); render(); });
+  box.querySelectorAll("[data-x]").forEach((btn) => btn.addEventListener("click", () => setX(Number(btn.dataset.x))));
+  $("zero").addEventListener("click", () => { position = 0; print("Zero set"); render(); });
   // Only run the loop while the project is on screen.
   new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) start(); else running = false; });

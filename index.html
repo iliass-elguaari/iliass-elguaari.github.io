@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800;900&family=Barlow+Condensed:wght@500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=2026-12-19a">
+  <link rel="stylesheet" href="style.css?v=2026-12-19b">
   <script>
     // Runs before the first paint: pick the theme and the language so neither flashes.
     (function () {
@@ -40,7 +40,7 @@
     })();
   </script>
   <script src="sound.js?v=2026-11-22m" defer></script>
-  <script src="script.js?v=2026-12-19a" defer></script>
+  <script src="script.js?v=2026-12-19b" defer></script>
 </head>
 <body>
   <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
@@ -694,58 +694,117 @@
         </article>
 
         <!-- uORover: joystick jog controller -->
-        <article class="case" id="uorover-jog">
+        <article class="case case--jog" id="uorover-jog">
+          <p class="jog-kicker">ESP32 · Arduino C++ <span aria-hidden="true">|</span> uORover 2026</p>
           <div class="case-head">
             <h3><span lang="en">Joystick Jog Controller</span><span lang="fr">Contrôle d'articulation au joystick</span></h3>
-            <span class="pill">ESP32 · Arduino C++ · uORover</span>
-            <span class="pill"><span lang="en">Built &amp; tested</span><span lang="fr">Construit et testé</span></span>
+            <span class="pill pill--ok"><span lang="en">Built &amp; tested on hardware</span><span lang="fr">Construit et testé sur matériel</span></span>
           </div>
-          <p class="case-lead"><span lang="en">On the rover, an operator jogs each joint of the robotic arm by hand. Before touching the real arm, I built a miniature of that loop on my breadboard: an ESP32 reads a joystick and drives a 28BYJ-48 stepper motor that stands in for one joint.</span><span lang="fr">Sur le rover, un opérateur déplace chaque articulation du bras robotique à la main. Avant de toucher au vrai bras, j'ai monté une version miniature de cette boucle sur ma platine&nbsp;: un ESP32 lit un joystick et commande un moteur pas à pas 28BYJ-48 qui joue le rôle d'une articulation.</span></p>
-          <div class="case-grid">
-            <div class="case-text">
-              <ul class="stats stats--3">
-                <li><strong class="stat-num">2048</strong><span class="stat-label"><span lang="en">steps per turn</span><span lang="fr">pas par tour</span></span></li>
-                <li><strong class="stat-num">180</strong><span class="stat-label"><span lang="en">° limit each way</span><span lang="fr">° de butée de chaque côté</span></span></li>
-                <li><strong class="stat-num">2</strong><span class="stat-label"><span lang="en">ms fastest step</span><span lang="fr">ms au pas le plus rapide</span></span></li>
+          <p class="jog-lead"><span lang="en">On the uORover robotic arm, an operator moves each joint by hand with a joystick: push to move, push harder to go faster, let go to stop, and never past the joint's limits. Before working on the real arm, I built that whole loop myself on a breadboard, with an ESP32 and a stepper motor standing in for one joint. Drive it below.</span><span lang="fr">Sur le bras robotique d'uORover, un opérateur déplace chaque articulation à la main avec un joystick&nbsp;: pousser pour bouger, pousser plus pour aller plus vite, relâcher pour arrêter, et ne jamais dépasser les butées. Avant de travailler sur le vrai bras, j'ai construit toute cette boucle moi-même sur une platine, avec un ESP32 et un moteur pas à pas dans le rôle d'une articulation. Pilotez-la ci-dessous.</span></p>
+
+          <ol class="jog-steps" aria-label="How it works">
+            <li><code>x = analogRead(34)</code><span><span lang="en">Reads the stick: 0 full left, 4095 full right</span><span lang="fr">Lit le manche&nbsp;: 0 à gauche, 4095 à droite</span></span></li>
+            <li><code>1635 ≤ x ≤ 2035 → stop</code><span><span lang="en">Dead zone around the centre, so letting go stops the joint</span><span lang="fr">Zone morte au centre&nbsp;: relâcher arrête l'articulation</span></span></li>
+            <li><code>map(x, 2035, 4095, 20, 2)</code><span><span lang="en">Push further, shorter wait: 20 ms down to 2 ms per step</span><span lang="fr">Plus on pousse, plus l'attente est courte&nbsp;: de 20 à 2 ms par pas</span></span></li>
+            <li><code>|position| &lt; 1024</code><span><span lang="en">Counts every step and stops at ±180°</span><span lang="fr">Compte chaque pas et s'arrête à ±180°</span></span></li>
+          </ol>
+
+          <figure class="jog" aria-labelledby="jog-cap">
+            <div class="jog-main">
+              <div class="jog-dialbox">
+                <p class="jog-label"><span lang="en">The joint · 28BYJ-48 stepper</span><span lang="fr">L'articulation · moteur 28BYJ-48</span></p>
+                <div class="jog-dial" aria-hidden="true">
+                  <svg viewBox="-120 -120 240 240">
+                    <circle class="jog-ring" r="96"/>
+                    <g class="jog-ticks"></g>
+                    <path class="jog-limit" d="M -18 94 A 96 96 0 0 0 18 94"/>
+                    <text class="jog-tl" y="-104" text-anchor="middle">0°</text>
+                    <text class="jog-tl" x="110" y="4" text-anchor="middle">90°</text>
+                    <text class="jog-tl" x="-110" y="4" text-anchor="middle">−90°</text>
+                    <text class="jog-tl jog-tl--lim" y="114" text-anchor="middle">±180°</text>
+                    <g class="jog-arm"><rect x="-8" y="-88" width="16" height="88" rx="8"/><circle class="jog-hub" r="16"/></g>
+                  </svg>
+                </div>
+                <p class="jog-angle"><span data-jog="angle">0.0</span>°</p>
+              </div>
+              <div class="jog-panel">
+                <p class="jog-label"><span lang="en">The joystick · drag it, then let go</span><span lang="fr">Le joystick · glissez-le, puis relâchez</span></p>
+                <div class="jog-stick">
+                  <input type="range" min="0" max="4095" step="1" value="1835" data-jog="input" data-en-label="Joystick X position" data-fr-label="Position X du joystick" aria-label="Joystick X position">
+                  <div class="jog-scale" aria-hidden="true"><span>0</span><span class="jog-dz"><span lang="en">dead zone</span><span lang="fr">zone morte</span></span><span>4095</span></div>
+                </div>
+                <div class="jog-presets" role="group" data-en-label="Quick moves" data-fr-label="Mouvements rapides" aria-label="Quick moves">
+                  <button type="button" data-x="0"><span lang="en">◀◀ Full left</span><span lang="fr">◀◀ À fond à gauche</span></button>
+                  <button type="button" data-x="1835"><span lang="en">Let go</span><span lang="fr">Relâcher</span></button>
+                  <button type="button" data-x="2400"><span lang="en">▶ Nudge</span><span lang="fr">▶ Un peu</span></button>
+                  <button type="button" data-x="4095"><span lang="en">▶▶ Full right</span><span lang="fr">▶▶ À fond à droite</span></button>
+                  <button type="button" class="jog-zero" data-jog="zero"><span lang="en">Click stick: set zero</span><span lang="fr">Clic&nbsp;: remettre à zéro</span></button>
+                </div>
+                <dl class="jog-read">
+                  <div><dt>analogRead(34)</dt><dd data-jog="x">1835</dd></div>
+                  <div><dt><span lang="en">Command</span><span lang="fr">Commande</span></dt><dd data-jog="state">STOP</dd></div>
+                  <div><dt><span lang="en">Wait per step</span><span lang="fr">Attente par pas</span></dt><dd data-jog="wait">—</dd></div>
+                  <div><dt><span lang="en">Speed</span><span lang="fr">Vitesse</span></dt><dd data-jog="speed">0 °/s</dd></div>
+                  <div><dt>position</dt><dd data-jog="pos">0</dd></div>
+                  <div><dt>ULN2003</dt><dd><ul class="jog-coils" aria-label="Coils IN1 to IN4"><li>IN1</li><li>IN2</li><li>IN3</li><li>IN4</li></ul></dd></div>
+                </dl>
+                <div class="jog-serialbox">
+                  <p class="jog-serialhead"><span>Serial Monitor</span><span>115200 baud</span></p>
+                  <pre class="jog-serial" data-jog="serial" aria-live="off" aria-label="Serial Monitor"></pre>
+                </div>
+              </div>
+            </div>
+            <figcaption id="jog-cap"><span lang="en">This runs the same rules as my ESP32 code: the same dead zone, the same map() speeds, the ±1024-step limit, the coil table, and the angle printed every 200 ms. The real build is a 28BYJ-48 on a ULN2003 driver, wired to an ESP32 Dev Module.</span><span lang="fr">Ceci applique les mêmes règles que mon code ESP32&nbsp;: même zone morte, mêmes vitesses map(), limite de ±1024 pas, table des bobines et angle affiché toutes les 200 ms. Le vrai montage&nbsp;: un 28BYJ-48 sur un pilote ULN2003, relié à un ESP32 Dev Module.</span></figcaption>
+          </figure>
+
+          <div class="code-reader" data-code-reader>
+            <div class="cr-top">
+              <p class="cr-title"><span class="cr-braces" aria-hidden="true">{ }</span><span lang="en">The code behind it</span><span lang="fr">Le code derrière</span></p>
+              <div class="cr-tabs" role="tablist" data-en-label="Files" data-fr-label="Fichiers" aria-label="Files">
+                <button type="button" role="tab" id="crt-jog-0" aria-controls="crp-jog-0" aria-selected="true"><span class="cr-file">Joystick_Motor_Control.ino</span><span class="cr-kind">ESP32</span></button><button type="button" role="tab" id="crt-jog-1" aria-controls="crp-jog-1" aria-selected="false" tabindex="-1"><span class="cr-file">Joystick_Direction_Test.ino</span><span class="cr-kind"><span lang="en">First test</span><span lang="fr">Premier test</span></span></button>
+              </div>
+            </div>
+              <div class="cr-panel" role="tabpanel" id="crp-jog-0" aria-labelledby="crt-jog-0">
+                <p class="cr-note"><span lang="en">The whole controller. Each pass of loop() reads the stick, takes at most one step in the right direction, waits the time map() gives, and prints the angle on a millis() timer so printing never slows the motor.</span><span lang="fr">Tout le contrôleur. Chaque passage de loop() lit le manche, fait au plus un pas dans le bon sens, attend le temps donné par map() et affiche l'angle avec un minuteur millis(), pour que l'affichage ne ralentisse jamais le moteur.</span></p>
+<pre class="cr-code" tabindex="0" data-lang="cpp" data-en-label="Code: Joystick_Motor_Control.ino" data-fr-label="Code : Joystick_Motor_Control.ino" aria-label="Code: Joystick_Motor_Control.ino"><code><span class="cl" data-n="1">const int IN1 = 26;</span><span class="cl" data-n="2">const int IN2 = 25;</span><span class="cl" data-n="3">const int IN3 = 33;</span><span class="cl" data-n="4">const int IN4 = 27;</span><span class="cl" data-n="5"></span><span class="cl" data-n="6">// which coils are ON (1) or OFF (0) at each of the 4 clicks (two coils at a time, from the 28BYJ-48 datasheet)</span><span class="cl" data-n="7">const int SEQ[4][4] = {</span><span class="cl" data-n="8">  {1, 1, 0, 0},   // click 0</span><span class="cl" data-n="9">  {0, 1, 1, 0},   // click 1</span><span class="cl" data-n="10">  {0, 0, 1, 1},   // click 2</span><span class="cl" data-n="11">  {1, 0, 0, 1}    // click 3</span><span class="cl" data-n="12">};</span><span class="cl" data-n="13"></span><span class="cl" data-n="14">const long LIMIT = 1024;       // 1024 clicks = 180 degrees, the furthest it can go each way</span><span class="cl" data-n="15"></span><span class="cl" data-n="16">int step = 0;                  // which row we&#x27;re on</span><span class="cl" data-n="17">long position = 0;             // total clicks from the start (+ right, - left)</span><span class="cl" data-n="18">unsigned long lastPrint = 0;   // last time we printed the angle</span><span class="cl" data-n="19"></span><span class="cl" data-n="20">// turn on the coils for the current row</span><span class="cl" data-n="21">void writeStep() {</span><span class="cl" data-n="22">  digitalWrite(IN1, SEQ[step][0]);</span><span class="cl" data-n="23">  digitalWrite(IN2, SEQ[step][1]);</span><span class="cl" data-n="24">  digitalWrite(IN3, SEQ[step][2]);</span><span class="cl" data-n="25">  digitalWrite(IN4, SEQ[step][3]);</span><span class="cl" data-n="26">}</span><span class="cl" data-n="27"></span><span class="cl" data-n="28">void setup() {</span><span class="cl" data-n="29">  pinMode(13, OUTPUT);</span><span class="cl" data-n="30">  digitalWrite(13, HIGH);      // joystick power (3.3V)</span><span class="cl" data-n="31"></span><span class="cl" data-n="32">  pinMode(32, INPUT_PULLUP);   // joystick button (HIGH = not pressed, LOW = pressed)</span><span class="cl" data-n="33"></span><span class="cl" data-n="34">  pinMode(IN1, OUTPUT);</span><span class="cl" data-n="35">  pinMode(IN2, OUTPUT);</span><span class="cl" data-n="36">  pinMode(IN3, OUTPUT);</span><span class="cl" data-n="37">  pinMode(IN4, OUTPUT);</span><span class="cl" data-n="38"></span><span class="cl" data-n="39">  Serial.begin(115200);</span><span class="cl" data-n="40">}</span><span class="cl" data-n="41"></span><span class="cl" data-n="42">void loop() {</span><span class="cl" data-n="43">  int x = analogRead(34);</span><span class="cl" data-n="44"></span><span class="cl" data-n="45">  if (digitalRead(32) == LOW) {   // button pressed</span><span class="cl" data-n="46">    position = 0;                 // the current spot becomes the new zero</span><span class="cl" data-n="47">    Serial.println(&quot;Zero set&quot;);</span><span class="cl" data-n="48">    delay(300);                   // wait so one click isn&#x27;t counted many times</span><span class="cl" data-n="49">  }</span><span class="cl" data-n="50"></span><span class="cl" data-n="51">  if (x &gt; 2035 &amp;&amp; position &lt; LIMIT) {           // RIGHT, only if not at +180</span><span class="cl" data-n="52">    step = step + 1;</span><span class="cl" data-n="53">    if (step &gt; 3) step = 0;       // after row 3, go back to row 0</span><span class="cl" data-n="54">    writeStep();</span><span class="cl" data-n="55">    position = position + 1;      // one click right</span><span class="cl" data-n="56">    int wait = map(x, 2035, 4095, 20, 2);   // x = joystick, 2035 = barely right, 4095 = full right, 20 = slow wait, 2 = fast wait</span><span class="cl" data-n="57">    delay(wait);</span><span class="cl" data-n="58">  }</span><span class="cl" data-n="59">  else if (x &lt; 1635 &amp;&amp; position &gt; -LIMIT) {     // LEFT, only if not at -180</span><span class="cl" data-n="60">    step = step - 1;</span><span class="cl" data-n="61">    if (step &lt; 0) step = 3;       // before row 0, go back to row 3</span><span class="cl" data-n="62">    writeStep();</span><span class="cl" data-n="63">    position = position - 1;      // one click left</span><span class="cl" data-n="64">    int wait = map(x, 1635, 0, 20, 2);      // x = joystick, 1635 = barely left, 0 = full left, 20 = slow wait, 2 = fast wait</span><span class="cl" data-n="65">    delay(wait);</span><span class="cl" data-n="66">  }</span><span class="cl" data-n="67">  else {                          // STOP (dead zone or at a limit)</span><span class="cl" data-n="68">    delay(3);</span><span class="cl" data-n="69">  }</span><span class="cl" data-n="70"></span><span class="cl" data-n="71">  if (millis() - lastPrint &gt; 200) {</span><span class="cl" data-n="72">    float angle = position * 360.0 / 2048;   // 2048 clicks = 360 degrees</span><span class="cl" data-n="73">    Serial.println(angle);</span><span class="cl" data-n="74">    lastPrint = millis();</span><span class="cl" data-n="75">  }</span><span class="cl" data-n="76">}</span></code></pre>
+                <p class="cr-src"><a href="https://github.com/iliass-elguaari/uoRover-Projects/blob/main/joystick-motor-control/Joystick_Motor_Control.ino" target="_blank" rel="noopener"><span lang="en">Open this file on GitHub ↗</span><span lang="fr">Ouvrir ce fichier sur GitHub ↗</span></a></p>
+              </div>
+              <div class="cr-panel" role="tabpanel" id="crp-jog-1" aria-labelledby="crt-jog-1" data-cr-hidden>
+                <p class="cr-note"><span lang="en">Written before the motor was connected: it only prints LEFT, STOP or RIGHT, which let me check the joystick wiring and tune the dead zone on its own.</span><span lang="fr">Écrit avant de brancher le moteur&nbsp;: il affiche seulement LEFT, STOP ou RIGHT, ce qui m'a permis de vérifier le câblage du joystick et de régler la zone morte séparément.</span></p>
+<pre class="cr-code" tabindex="0" data-lang="cpp" data-en-label="Code: Joystick_Direction_Test.ino" data-fr-label="Code : Joystick_Direction_Test.ino" aria-label="Code: Joystick_Direction_Test.ino"><code><span class="cl" data-n="1">void setup() {</span><span class="cl" data-n="2">  pinMode(13, OUTPUT);</span><span class="cl" data-n="3">  digitalWrite(13, HIGH);   // GPIO 13 now gives 3.3V to the joystick</span><span class="cl" data-n="4"></span><span class="cl" data-n="5">  Serial.begin(115200);</span><span class="cl" data-n="6">}</span><span class="cl" data-n="7"></span><span class="cl" data-n="8">void loop() {</span><span class="cl" data-n="9">  int x = analogRead(34);</span><span class="cl" data-n="10"></span><span class="cl" data-n="11">  if (x &gt;= 1635 &amp;&amp; x &lt;= 2035) {</span><span class="cl" data-n="12">    Serial.println(&quot;STOP&quot;);</span><span class="cl" data-n="13">  }</span><span class="cl" data-n="14">  if (x &gt; 2035) {</span><span class="cl" data-n="15">    Serial.println(&quot;RIGHT&quot;);</span><span class="cl" data-n="16">  }</span><span class="cl" data-n="17">  if (x &lt; 1635) {</span><span class="cl" data-n="18">    Serial.println(&quot;LEFT&quot;);</span><span class="cl" data-n="19">  }</span><span class="cl" data-n="20"></span><span class="cl" data-n="21">  delay(200);</span><span class="cl" data-n="22">}</span></code></pre>
+                <p class="cr-src"><a href="https://github.com/iliass-elguaari/uoRover-Projects/blob/main/joystick-motor-control/direction-test/Joystick_Direction_Test.ino" target="_blank" rel="noopener"><span lang="en">Open this file on GitHub ↗</span><span lang="fr">Ouvrir ce fichier sur GitHub ↗</span></a></p>
+              </div>
+          </div>
+
+          <div class="jog-bottom">
+            <div>
+              <h4><span lang="en">Bugs I fixed on the breadboard</span><span lang="fr">Bogues corrigés sur la platine</span></h4>
+              <ul class="jog-bugs">
+                <li><b><span lang="en">All 4 driver LEDs on at once</span><span lang="fr">Les 4 DEL du pilote allumées</span></b><span><span lang="en">Coils must switch on two at a time, one row of the table per step, in order.</span><span lang="fr">Les bobines s'allument deux par deux, une ligne de la table par pas, dans l'ordre.</span></span></li>
+                <li><b><span lang="en">LEDs blinking, shaft not turning</span><span lang="fr">Les DEL clignotent, l'axe ne tourne pas</span></b><span><span lang="en">1 ms between steps is too fast for this motor. 2 ms is the fastest it follows.</span><span lang="fr">1 ms entre les pas, c'est trop rapide pour ce moteur. 2 ms est le minimum.</span></span></li>
+                <li><b><span lang="en">Wrong speed on the left side</span><span lang="fr">Mauvaise vitesse à gauche</span></b><span><span lang="en">The left map() was reversed. It must be map(x, 1635, 0, 20, 2).</span><span lang="fr">Le map() de gauche était inversé. Il faut map(x, 1635, 0, 20, 2).</span></span></li>
+                <li><b><span lang="en">Angle stuck at 0</span><span lang="fr">Angle bloqué à 0</span></b><span><span lang="en">The step counting and Serial.begin() were missing.</span><span lang="fr">Le comptage des pas et Serial.begin() manquaient.</span></span></li>
+                <li><b><span lang="en">Joystick reading nothing</span><span lang="fr">Joystick qui ne lit rien</span></b><span><span lang="en">SW and VRx were swapped and + was on 5 V. Fixed to VRx → 34, SW → 32, + → 3.3 V.</span><span lang="fr">SW et VRx étaient inversés et + était sur 5 V. Corrigé&nbsp;: VRx → 34, SW → 32, + → 3,3 V.</span></span></li>
               </ul>
-              <h4><span lang="en">What I built</span><span lang="fr">Ce que j'ai développé</span></h4>
-              <ul class="bullets">
-                <li><span lang="en">Read the stick with the ESP32's 12-bit ADC (0–4095), with a dead zone from 1635 to 2035 around its measured centre so letting go always stops the joint.</span><span lang="fr">Lecture du joystick avec le CAN 12 bits de l'ESP32 (0 à 4095), avec une zone morte de 1635 à 2035 autour du centre mesuré&nbsp;: relâcher le manche arrête toujours l'articulation.</span></li>
-                <li><span lang="en">Turned stick deflection into speed with <code>map()</code>: 20 ms between steps at the edge of the dead zone, 2 ms at full push.</span><span lang="fr">Conversion de la déflexion en vitesse avec <code>map()</code>&nbsp;: 20 ms entre les pas au bord de la zone morte, 2 ms à fond.</span></li>
-                <li><span lang="en">Drove the coils two at a time from a 4-row table, counted every step to know the angle, stopped at ±180° and re-zeroed with a click of the stick.</span><span lang="fr">Commande des bobines deux par deux à partir d'une table de 4 lignes, comptage de chaque pas pour connaître l'angle, arrêt à ±180° et remise à zéro d'un clic sur le manche.</span></li>
-                <li><span lang="en">Debugged it on real hardware: swapped wires, a reversed <code>map()</code>, and a 1 ms step the motor couldn't follow.</span><span lang="fr">Débogage sur le vrai matériel&nbsp;: fils inversés, un <code>map()</code> à l'envers et un pas de 1 ms trop rapide pour le moteur.</span></li>
-                <li><span lang="en">Same repo: a PID motor simulator in Python and C++ (kp 20, ki 10: no overshoot, settles in 0.17 s).</span><span lang="fr">Même dépôt&nbsp;: un simulateur de moteur PID en Python et C++ (kp 20, ki 10&nbsp;: aucun dépassement, stable en 0,17 s).</span></li>
-              </ul>
-              <h4><span lang="en">Built with</span><span lang="fr">Outils</span></h4>
+            </div>
+            <div>
+              <h4><span lang="en">Wiring</span><span lang="fr">Câblage</span></h4>
+              <table class="jog-wiring">
+                <tbody>
+                  <tr><th><span lang="en">Joystick VRx / SW</span><span lang="fr">Joystick VRx / SW</span></th><td>GPIO 34 / GPIO 32</td></tr>
+                  <tr><th><span lang="en">Joystick + / GND</span><span lang="fr">Joystick + / GND</span></th><td><span lang="en">GPIO 13 HIGH (3.3 V) / GND</span><span lang="fr">GPIO 13 HIGH (3,3 V) / GND</span></td></tr>
+                  <tr><th>ULN2003 IN1–IN4</th><td>GPIO 26 / 25 / 33 / 27</td></tr>
+                  <tr><th>ULN2003 + / −</th><td>VIN (5 V) / GND</td></tr>
+                </tbody>
+              </table>
+              <h4><span lang="en">Stack</span><span lang="fr">Outils</span></h4>
               <ul class="chips">
-                <li class="chip">ESP32</li><li class="chip">Arduino C++</li><li class="chip">28BYJ-48 + ULN2003</li><li class="chip">HW-504 joystick</li><li class="chip">Python · C++ (PID)</li>
+                <li class="chip">ESP32</li><li class="chip">Arduino C++</li><li class="chip">28BYJ-48 + ULN2003</li><li class="chip">HW-504 joystick</li>
               </ul>
               <p class="links-row links-row--case">
-                <a href="https://github.com/iliass-elguaari/uoRover-Projects" target="_blank" rel="noopener"><span lang="en">Code on GitHub ↗</span><span lang="fr">Code sur GitHub ↗</span></a>
+                <a class="btn btn--amber btn--sm" href="https://github.com/iliass-elguaari/uoRover-Projects/tree/main/joystick-motor-control" target="_blank" rel="noopener"><span lang="en">Code on GitHub ↗</span><span lang="fr">Code sur GitHub ↗</span></a>
+                <a href="https://github.com/iliass-elguaari/uoRover-Projects/tree/main/pid-motor-simulator" target="_blank" rel="noopener"><span lang="en">Also in the repo: my PID motor simulator ↗</span><span lang="fr">Aussi dans le dépôt&nbsp;: mon simulateur PID ↗</span></a>
               </p>
-            </div>
-            <div class="case-visual">
-              <figure class="jog" aria-labelledby="jog-cap">
-                <p class="jog-head"><span lang="en">Jog the joint · drag the stick</span><span lang="fr">Pilotez l'articulation · glissez le manche</span></p>
-                <div class="jog-dial" aria-hidden="true">
-                  <svg viewBox="-110 -110 220 220">
-                    <path class="jog-limit" d="M 0 0 L 0 98"/>
-                    <circle class="jog-ring" r="90"/>
-                    <g class="jog-arm"><rect x="-7" y="-86" width="14" height="86" rx="7"/><circle r="14"/></g>
-                    <text class="jog-zero" y="-96" text-anchor="middle">0°</text>
-                  </svg>
-                  <span class="jog-angle" data-jog="angle">0.0°</span>
-                </div>
-                <label class="jog-stick"><span class="jog-lab">analogRead(34) = <b data-jog="x">1835</b> · <span data-jog="state">STOP</span></span>
-                  <input type="range" min="0" max="4095" value="1835" data-jog="input" data-en-label="Joystick X" data-fr-label="Joystick X" aria-label="Joystick X">
-                </label>
-                <div class="jog-row">
-                  <ul class="jog-coils" aria-label="ULN2003 IN1 to IN4"><li>IN1</li><li>IN2</li><li>IN3</li><li>IN4</li></ul>
-                  <button type="button" data-jog="zero"><span lang="en">Click stick: zero</span><span lang="fr">Clic&nbsp;: zéro</span></button>
-                </div>
-                <pre class="jog-serial" data-jog="serial" aria-live="off" aria-label="Serial Monitor"></pre>
-                <figcaption id="jog-cap"><span lang="en">A browser copy of my loop(): same dead zone, same map() ranges, same ±1024-step limit and the angle printed every 200 ms. Let go of the stick and it springs back to centre.</span><span lang="fr">Une copie de ma boucle loop() dans le navigateur&nbsp;: même zone morte, mêmes plages map(), même limite de ±1024 pas et l'angle affiché toutes les 200 ms. Relâchez le manche et il revient au centre.</span></figcaption>
-              </figure>
             </div>
           </div>
         </article>
