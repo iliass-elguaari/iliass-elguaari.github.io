@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800;900&family=Barlow+Condensed:wght@500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=2026-11-23c">
+  <link rel="stylesheet" href="style.css?v=2026-12-19a">
   <script>
     // Runs before the first paint: pick the theme and the language so neither flashes.
     (function () {
@@ -40,7 +40,7 @@
     })();
   </script>
   <script src="sound.js?v=2026-11-22m" defer></script>
-  <script src="script.js?v=2026-11-23c" defer></script>
+  <script src="script.js?v=2026-12-19a" defer></script>
 </head>
 <body>
   <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
@@ -230,8 +230,8 @@
           <h2><span lang="en">Projects</span><span lang="fr">Projets</span></h2>
           <p class="section-sub"><span lang="en">Click a project to open its demo, details and code.</span><span lang="fr">Cliquez sur un projet pour ouvrir sa démo, ses détails et son code.</span></p>
           <div class="pfilter" role="group" data-en-label="Filter projects" data-fr-label="Filtrer les projets" aria-label="Filter projects">
-            <button type="button" class="pfilter-btn" data-filter="all" aria-pressed="true"><span lang="en">All</span><span lang="fr">Tous</span> <span class="pf-n">5</span></button>
-            <button type="button" class="pfilter-btn" data-filter="personal" aria-pressed="false"><span lang="en">Personal</span><span lang="fr">Personnels</span> <span class="pf-n">3</span></button>
+            <button type="button" class="pfilter-btn" data-filter="all" aria-pressed="true"><span lang="en">All</span><span lang="fr">Tous</span> <span class="pf-n">6</span></button>
+            <button type="button" class="pfilter-btn" data-filter="personal" aria-pressed="false"><span lang="en">Personal</span><span lang="fr">Personnels</span> <span class="pf-n">4</span></button>
             <button type="button" class="pfilter-btn" data-filter="course" aria-pressed="false"><span lang="en">Academic</span><span lang="fr">Universitaires</span> <span class="pf-n">2</span></button>
           </div>
         </div>
@@ -272,6 +272,16 @@
                 <div class="pcard-actions"><span class="pcard-open" aria-hidden="true"><span lang="en">Open demo →</span><span lang="fr">Ouvrir la démo →</span></span><a class="pcard-code" href="https://github.com/iliass-elguaari/spring-boot-listings-api" target="_blank" rel="noopener"><span lang="en">Code ↗</span><span lang="fr">Code ↗</span></a></div>
               </div>
             </li>
+            <li class="pcard" data-group="personal">
+              <div class="pcard-media level-art level-art--uorover" aria-hidden="true"><span class="level-num">04</span><span class="level-glyph">±180°</span><span class="pcard-badge"><span lang="en">☝ Jog the joint</span><span lang="fr">☝ Pilotez l'articulation</span></span></div>
+              <div class="pcard-body">
+                <p class="pcard-type"><span lang="en">ESP32 · uORover arm prototype</span><span lang="fr">ESP32 · prototype du bras d'uORover</span></p>
+                <h4 class="pcard-name"><a class="pcard-link" href="#uorover-jog" data-level="uorover-jog"><span lang="en">Joystick Jog Controller</span><span lang="fr">Contrôle au joystick</span></a></h4>
+                <p class="pcard-desc"><span lang="en">An ESP32 and a joystick jog a stepper "joint" with a dead zone, proportional speed and ±180° limits.</span><span lang="fr">Un ESP32 et un joystick pilotent une «&nbsp;articulation&nbsp;» pas à pas&nbsp;: zone morte, vitesse proportionnelle et butées à ±180°.</span></p>
+                <ul class="pcard-tags"><li>ESP32</li><li>Arduino C++</li><li>Stepper</li><li>PID</li></ul>
+                <div class="pcard-actions"><span class="pcard-open" aria-hidden="true"><span lang="en">Open demo →</span><span lang="fr">Ouvrir la démo →</span></span><a class="pcard-code" href="https://github.com/iliass-elguaari/uoRover-Projects" target="_blank" rel="noopener"><span lang="en">Code ↗</span><span lang="fr">Code ↗</span></a></div>
+              </div>
+            </li>
             </ul>
           </div>
           <div class="pgroup" data-group="course">
@@ -279,7 +289,7 @@
             <p class="pgroup-sub"><span lang="en">From my Software Engineering courses at the University of Ottawa.</span><span lang="fr">Issus de mes cours de génie logiciel à l'Université d'Ottawa.</span></p>
             <ul class="pgrid">
             <li class="pcard" data-group="course">
-              <div class="pcard-media level-art level-art--studyhub" aria-hidden="true"><span class="level-num">04</span><span class="level-glyph">✓ ✎ 🗑</span><span class="pcard-badge"><span lang="en">☝ Interactive</span><span lang="fr">☝ Interactif</span></span></div>
+              <div class="pcard-media level-art level-art--studyhub" aria-hidden="true"><span class="level-num">05</span><span class="level-glyph">✓ ✎ 🗑</span><span class="pcard-badge"><span lang="en">☝ Interactive</span><span lang="fr">☝ Interactif</span></span></div>
               <div class="pcard-body">
                 <p class="pcard-type"><span lang="en">Kotlin · team of 4 · SEG 2105</span><span lang="fr">Kotlin · équipe de 4 · SEG 2105</span></p>
                 <h4 class="pcard-name"><a class="pcard-link" href="#studyhub" data-level="studyhub">StudyHub</a></h4>
@@ -289,7 +299,7 @@
               </div>
             </li>
             <li class="pcard" data-group="course">
-              <div class="pcard-media level-art level-art--logic" aria-hidden="true"><span class="level-num">05</span><span class="level-glyph">1010</span><span class="pcard-badge"><span lang="en">☝ Simulator</span><span lang="fr">☝ Simulateur</span></span></div>
+              <div class="pcard-media level-art level-art--logic" aria-hidden="true"><span class="level-num">06</span><span class="level-glyph">1010</span><span class="pcard-badge"><span lang="en">☝ Simulator</span><span lang="fr">☝ Simulateur</span></span></div>
               <div class="pcard-body">
                 <p class="pcard-type">FPGA · CEG 2136</p>
                 <h4 class="pcard-name"><a class="pcard-link" href="#logic" data-level="logic"><span lang="en">4-Bit Logic System</span><span lang="fr">Système logique 4 bits</span></a></h4>
@@ -680,6 +690,63 @@
 <pre class="cr-code" tabindex="0" data-lang="java" data-en-label="Code: Listing.java" data-fr-label="Code : Listing.java" aria-label="Code: Listing.java"><code><span class="cl" data-n="23">@Entity</span><span class="cl" data-n="24">public class Listing {</span><span class="cl" data-n="25">    @GeneratedValue(strategy = GenerationType.IDENTITY)</span><span class="cl" data-n="26">    @Id</span><span class="cl" data-n="27">    private Long id;</span><span class="cl" data-n="28">    @NotBlank(message = &quot;address is required&quot;)</span><span class="cl" data-n="29">    @Size(max = 200, message = &quot;address must be at most 200 characters&quot;)</span><span class="cl" data-n="30">    private String address;</span><span class="cl" data-n="31"></span><span class="cl" data-n="32">    @Min(value = 0, message = &quot;monthlyRent cannot be negative&quot;)</span><span class="cl" data-n="33">    private int monthlyRent;</span><span class="cl" data-n="34"></span><span class="cl" data-n="35">    @Min(value = 0, message = &quot;bedrooms cannot be negative&quot;)</span><span class="cl" data-n="36">    private int bedrooms;</span><span class="cl" data-n="37"></span><span class="cl" data-n="38">    // First day a tenant can move in. Null means available now.</span><span class="cl" data-n="39">    private LocalDate availableFrom;</span></code></pre>
                 <p class="cr-src"><a href="https://github.com/iliass-elguaari/spring-boot-listings-api/blob/main/src/main/java/com/example/listings/Listing.java" target="_blank" rel="noopener"><span lang="en">Open this file on GitHub ↗</span><span lang="fr">Ouvrir ce fichier sur GitHub ↗</span></a></p>
               </div>
+          </div>
+        </article>
+
+        <!-- uORover: joystick jog controller -->
+        <article class="case" id="uorover-jog">
+          <div class="case-head">
+            <h3><span lang="en">Joystick Jog Controller</span><span lang="fr">Contrôle d'articulation au joystick</span></h3>
+            <span class="pill">ESP32 · Arduino C++ · uORover</span>
+            <span class="pill"><span lang="en">Built &amp; tested</span><span lang="fr">Construit et testé</span></span>
+          </div>
+          <p class="case-lead"><span lang="en">On the rover, an operator jogs each joint of the robotic arm by hand. Before touching the real arm, I built a miniature of that loop on my breadboard: an ESP32 reads a joystick and drives a 28BYJ-48 stepper motor that stands in for one joint.</span><span lang="fr">Sur le rover, un opérateur déplace chaque articulation du bras robotique à la main. Avant de toucher au vrai bras, j'ai monté une version miniature de cette boucle sur ma platine&nbsp;: un ESP32 lit un joystick et commande un moteur pas à pas 28BYJ-48 qui joue le rôle d'une articulation.</span></p>
+          <div class="case-grid">
+            <div class="case-text">
+              <ul class="stats stats--3">
+                <li><strong class="stat-num">2048</strong><span class="stat-label"><span lang="en">steps per turn</span><span lang="fr">pas par tour</span></span></li>
+                <li><strong class="stat-num">180</strong><span class="stat-label"><span lang="en">° limit each way</span><span lang="fr">° de butée de chaque côté</span></span></li>
+                <li><strong class="stat-num">2</strong><span class="stat-label"><span lang="en">ms fastest step</span><span lang="fr">ms au pas le plus rapide</span></span></li>
+              </ul>
+              <h4><span lang="en">What I built</span><span lang="fr">Ce que j'ai développé</span></h4>
+              <ul class="bullets">
+                <li><span lang="en">Read the stick with the ESP32's 12-bit ADC (0–4095), with a dead zone from 1635 to 2035 around its measured centre so letting go always stops the joint.</span><span lang="fr">Lecture du joystick avec le CAN 12 bits de l'ESP32 (0 à 4095), avec une zone morte de 1635 à 2035 autour du centre mesuré&nbsp;: relâcher le manche arrête toujours l'articulation.</span></li>
+                <li><span lang="en">Turned stick deflection into speed with <code>map()</code>: 20 ms between steps at the edge of the dead zone, 2 ms at full push.</span><span lang="fr">Conversion de la déflexion en vitesse avec <code>map()</code>&nbsp;: 20 ms entre les pas au bord de la zone morte, 2 ms à fond.</span></li>
+                <li><span lang="en">Drove the coils two at a time from a 4-row table, counted every step to know the angle, stopped at ±180° and re-zeroed with a click of the stick.</span><span lang="fr">Commande des bobines deux par deux à partir d'une table de 4 lignes, comptage de chaque pas pour connaître l'angle, arrêt à ±180° et remise à zéro d'un clic sur le manche.</span></li>
+                <li><span lang="en">Debugged it on real hardware: swapped wires, a reversed <code>map()</code>, and a 1 ms step the motor couldn't follow.</span><span lang="fr">Débogage sur le vrai matériel&nbsp;: fils inversés, un <code>map()</code> à l'envers et un pas de 1 ms trop rapide pour le moteur.</span></li>
+                <li><span lang="en">Same repo: a PID motor simulator in Python and C++ (kp 20, ki 10: no overshoot, settles in 0.17 s).</span><span lang="fr">Même dépôt&nbsp;: un simulateur de moteur PID en Python et C++ (kp 20, ki 10&nbsp;: aucun dépassement, stable en 0,17 s).</span></li>
+              </ul>
+              <h4><span lang="en">Built with</span><span lang="fr">Outils</span></h4>
+              <ul class="chips">
+                <li class="chip">ESP32</li><li class="chip">Arduino C++</li><li class="chip">28BYJ-48 + ULN2003</li><li class="chip">HW-504 joystick</li><li class="chip">Python · C++ (PID)</li>
+              </ul>
+              <p class="links-row links-row--case">
+                <a href="https://github.com/iliass-elguaari/uoRover-Projects" target="_blank" rel="noopener"><span lang="en">Code on GitHub ↗</span><span lang="fr">Code sur GitHub ↗</span></a>
+              </p>
+            </div>
+            <div class="case-visual">
+              <figure class="jog" aria-labelledby="jog-cap">
+                <p class="jog-head"><span lang="en">Jog the joint · drag the stick</span><span lang="fr">Pilotez l'articulation · glissez le manche</span></p>
+                <div class="jog-dial" aria-hidden="true">
+                  <svg viewBox="-110 -110 220 220">
+                    <path class="jog-limit" d="M 0 0 L 0 98"/>
+                    <circle class="jog-ring" r="90"/>
+                    <g class="jog-arm"><rect x="-7" y="-86" width="14" height="86" rx="7"/><circle r="14"/></g>
+                    <text class="jog-zero" y="-96" text-anchor="middle">0°</text>
+                  </svg>
+                  <span class="jog-angle" data-jog="angle">0.0°</span>
+                </div>
+                <label class="jog-stick"><span class="jog-lab">analogRead(34) = <b data-jog="x">1835</b> · <span data-jog="state">STOP</span></span>
+                  <input type="range" min="0" max="4095" value="1835" data-jog="input" data-en-label="Joystick X" data-fr-label="Joystick X" aria-label="Joystick X">
+                </label>
+                <div class="jog-row">
+                  <ul class="jog-coils" aria-label="ULN2003 IN1 to IN4"><li>IN1</li><li>IN2</li><li>IN3</li><li>IN4</li></ul>
+                  <button type="button" data-jog="zero"><span lang="en">Click stick: zero</span><span lang="fr">Clic&nbsp;: zéro</span></button>
+                </div>
+                <pre class="jog-serial" data-jog="serial" aria-live="off" aria-label="Serial Monitor"></pre>
+                <figcaption id="jog-cap"><span lang="en">A browser copy of my loop(): same dead zone, same map() ranges, same ±1024-step limit and the angle printed every 200 ms. Let go of the stick and it springs back to centre.</span><span lang="fr">Une copie de ma boucle loop() dans le navigateur&nbsp;: même zone morte, mêmes plages map(), même limite de ±1024 pas et l'angle affiché toutes les 200 ms. Relâchez le manche et il revient au centre.</span></figcaption>
+              </figure>
+            </div>
           </div>
         </article>
 
