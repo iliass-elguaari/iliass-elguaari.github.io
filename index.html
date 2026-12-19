@@ -246,8 +246,8 @@
               <div class="pcard-body">
                 <p class="pcard-type"><span lang="en">Java · terminal app</span><span lang="fr">Java · application terminal</span></p>
                 <h4 class="pcard-name"><a class="pcard-link" href="#scoutiq" data-level="scoutiq">ScoutIQ</a></h4>
-                <p class="pcard-desc"><span lang="en">Ranks players for 12 positions and builds three lineup formations in Java.</span><span lang="fr">Classe les joueurs pour 12 postes et compose trois formations, en Java.</span></p>
-                <ul class="pcard-tags"><li>Java</li><li>OOP</li><li>Collections</li><li>JUnit</li></ul>
+                <p class="pcard-desc"><span lang="en">Ranks players for 12 positions and finds the best lineup and formation in Java.</span><span lang="fr">Classe les joueurs pour 12 postes et trouve la meilleure composition et formation, en Java.</span></p>
+                <ul class="pcard-tags"><li>Java</li><li>OOP</li><li>Collections</li><li>Algorithms</li></ul>
                 <div class="pcard-actions"><span class="pcard-open" aria-hidden="true"><span lang="en">Open demo →</span><span lang="fr">Ouvrir la démo →</span></span><a class="pcard-code" href="https://github.com/iliass-elguaari/ScoutIQ" target="_blank" rel="noopener"><span lang="en">Code ↗</span><span lang="fr">Code ↗</span></a></div>
               </div>
             </li>
@@ -267,7 +267,7 @@
               <div class="pcard-body">
                 <p class="pcard-type"><span lang="en">Java · REST API</span><span lang="fr">Java · API REST</span></p>
                 <h4 class="pcard-name"><a class="pcard-link" href="#listings" data-level="listings">Listings API</a></h4>
-                <p class="pcard-desc"><span lang="en">A Spring Boot REST API on PostgreSQL with 7 endpoints and 81 tests.</span><span lang="fr">Une API REST Spring Boot sur PostgreSQL, avec 7 points d'accès et 81 tests.</span></p>
+                <p class="pcard-desc"><span lang="en">A Spring Boot REST API on PostgreSQL with 7 endpoints and 85 tests.</span><span lang="fr">Une API REST Spring Boot sur PostgreSQL, avec 7 points d'accès et 85 tests.</span></p>
                 <ul class="pcard-tags"><li>Spring Boot</li><li>PostgreSQL</li><li>JPA</li><li>MockMvc</li></ul>
                 <div class="pcard-actions"><span class="pcard-open" aria-hidden="true"><span lang="en">Open demo →</span><span lang="fr">Ouvrir la démo →</span></span><a class="pcard-code" href="https://github.com/iliass-elguaari/spring-boot-listings-api" target="_blank" rel="noopener"><span lang="en">Code ↗</span><span lang="fr">Code ↗</span></a></div>
               </div>
@@ -329,7 +329,7 @@
               </div>
 
               <ul class="stats">
-                <li><strong class="stat-num">7</strong><span class="stat-label"><span lang="en">classes</span><span lang="fr">classes</span></span></li>
+                <li><strong class="stat-num">9</strong><span class="stat-label"><span lang="en">classes</span><span lang="fr">classes</span></span></li>
                 <li><strong class="stat-num">12</strong><span class="stat-label"><span lang="en">positions</span><span lang="fr">postes</span></span></li>
                 <li><strong class="stat-num">6</strong><span class="stat-label"><span lang="en">ratings</span><span lang="fr">notes</span></span></li>
                 <li><strong class="stat-num">3</strong><span class="stat-label"><span lang="en">formations</span><span lang="fr">formations</span></span></li>
@@ -340,18 +340,24 @@
               <ul class="bullets">
                 <li lang="en">Ranks players for any of 12 positions with position-specific weighted scoring of 6 ratings (pace, shooting, passing, defending, stamina, goalkeeping), plus a bonus for a player's secondary position. Scores are out of 100.</li>
                 <li lang="fr">Classe les joueurs pour n'importe lequel des 12 postes, avec une pondération propre à chaque poste de 6 notes (vitesse, tir, passe, défense, endurance, jeu de gardien), plus un bonus pour le poste secondaire du joueur. Scores sur 100.</li>
-                <li lang="en">Builds 4-3-3, 4-4-2 and 4-2-3-1 lineups and never picks the same player twice (a HashSet of used players). The lineup lives in a LinkedHashMap so positions stay in order.</li>
-                <li lang="fr">Compose des formations 4-3-3, 4-4-2 et 4-2-3-1 sans jamais choisir deux fois le même joueur (un HashSet des joueurs déjà utilisés). La composition est stockée dans une LinkedHashMap pour garder l'ordre des postes.</li>
-                <li lang="en">Analyses the team by line (goalkeeping, defense, midfield, attack, overall fit), recommends a 5-player bench, and compares two players for a position.</li>
-                <li lang="fr">Analyse l'équipe ligne par ligne (gardien, défense, milieu, attaque, adéquation globale), recommande un banc de 5 joueurs et compare deux joueurs pour un poste.</li>
-                <li lang="en">Saves and loads rosters as CSV with input validation (ratings 0–100, no commas in names), backed by automated tests.</li>
-                <li lang="fr">Sauvegarde et charge les effectifs en CSV avec validation des entrées (notes de 0 à 100, pas de virgule dans les noms), avec des tests automatisés.</li>
+                <li lang="en">Builds the best possible 4-3-3, 4-4-2 or 4-2-3-1 lineup. It treats the lineup as an assignment problem and solves it exactly with dynamic programming over the 2,048 subsets of the 11 spots, and the tests check it against a brute-force search.</li>
+                <li lang="fr">Compose la meilleure formation possible en 4-3-3, 4-4-2 ou 4-2-3-1. La composition est traitée comme un problème d'affectation, résolu exactement par programmation dynamique sur les 2 048 sous-ensembles des 11 postes, et les tests la comparent à une recherche exhaustive.</li>
+                <li lang="en">Keeps a quicker greedy builder (best free player per spot, with a HashSet of used players) for comparison, and shows how much total fit the exact one adds. Lineups live in a LinkedHashMap so positions stay in order.</li>
+                <li lang="fr">Garde un algorithme glouton plus rapide (le meilleur joueur libre pour chaque poste, avec un HashSet des joueurs utilisés) pour comparer, et montre combien l'algorithme exact ajoute au total. Les compositions sont stockées dans une LinkedHashMap pour garder l'ordre des postes.</li>
+                <li lang="en">Analyses the team by line (goalkeeping, defense, midfield, attack, overall fit), recommends a 5-player bench and the formation that suits the squad, and names the weakest spot with the rating holding that player back.</li>
+                <li lang="fr">Analyse l'équipe ligne par ligne (gardien, défense, milieu, attaque, adéquation globale), recommande un banc de 5 joueurs et la formation qui convient à l'effectif, et indique le poste le plus faible avec la note qui freine ce joueur.</li>
+                <li lang="en">Compares two players for a position and names the rating that makes the biggest difference for that role.</li>
+                <li lang="fr">Compare deux joueurs pour un poste et indique la note qui fait la plus grande différence pour ce rôle.</li>
+                <li lang="en">Saves and loads rosters as CSV. A row with a typo, like an unknown position or a rating outside 0–100, is skipped with its line number instead of being guessed. 54 automated checks.</li>
+                <li lang="fr">Sauvegarde et charge les effectifs en CSV. Une ligne avec une faute, comme un poste inconnu ou une note hors de 0 à 100, est ignorée avec son numéro de ligne au lieu d'être devinée. 54 vérifications automatisées.</li>
               </ul>
 
-              <h4><span lang="en">The 7 classes</span><span lang="fr">Les 7 classes</span></h4>
+              <h4><span lang="en">The 9 classes</span><span lang="fr">Les 9 classes</span></h4>
               <ul class="chips">
                 <li class="chip chip--mono">Player</li>
-                <li class="chip chip--mono">LineupGenerator</li>
+                <li class="chip chip--mono">OptimalLineupGenerator</li>
+                <li class="chip chip--mono">LineupGenerator <span class="chip-to"><span lang="en">greedy</span><span lang="fr">glouton</span></span></li>
+                <li class="chip chip--mono">FormationAdvisor</li>
                 <li class="chip chip--mono">Formation</li>
                 <li class="chip chip--mono">TeamAnalyzer</li>
                 <li class="chip chip--mono">PlayerFileManager</li>
@@ -393,7 +399,7 @@
                   </svg>
                   <div class="board-tokens"></div>
                 </div>
-                <label class="board-order"><input type="checkbox" id="fill-order"> <span lang="en">Show the order ScoutIQ fills the spots</span><span lang="fr">Afficher l'ordre de remplissage des postes</span></label>
+                <label class="board-order"><input type="checkbox" id="fill-order"> <span lang="en">Show the order the greedy builder fills the spots</span><span lang="fr">Afficher l'ordre de remplissage de l'algorithme glouton</span></label>
                 <div class="board-info" aria-live="polite">
                   <p class="board-hint"><span lang="en">Select a player to see how ScoutIQ fills that spot.</span><span lang="fr">Sélectionnez un joueur pour voir comment ScoutIQ remplit ce poste.</span></p>
                 </div>
@@ -588,7 +594,7 @@
             <div class="case-text">
               <ul class="stats stats--3">
                 <li><strong class="stat-num">7</strong><span class="stat-label"><span lang="en">endpoints</span><span lang="fr">points de terminaison</span></span></li>
-                <li><strong class="stat-num">81</strong><span class="stat-label"><span lang="en">tests</span><span lang="fr">tests</span></span></li>
+                <li><strong class="stat-num">85</strong><span class="stat-label"><span lang="en">tests</span><span lang="fr">tests</span></span></li>
                 <li><strong class="stat-num">3</strong><span class="stat-label"><span lang="en">core classes</span><span lang="fr">classes principales</span></span></li>
               </ul>
               <h4><span lang="en">What I built</span><span lang="fr">Ce que j'ai développé</span></h4>

@@ -353,13 +353,13 @@ function selectSpot(index) {
   const facts = document.createElement("dl");
   facts.append(
     infoRow(both("Line in the team analysis", "Ligne dans l'analyse d'équipe"), both(line.en, line.fr)),
-    infoRow(both("Filled", "Ordre de remplissage"), both(`spot ${n} of 11`, `${n}${n === 1 ? "er" : "e"} poste sur 11`))
+    infoRow(both("Greedy fill order", "Ordre du glouton"), both(`spot ${n} of 11`, `${n}${n === 1 ? "er" : "e"} poste sur 11`))
   );
 
   const how = document.createElement("p");
   how.append(both(
-    `ScoutIQ fills the spots in this order. For each one, it takes the highest-scoring player for ${spot.role} who isn't already in the used-players HashSet.`,
-    `ScoutIQ remplit les postes dans cet ordre. Pour chacun, il prend, pour le poste ${spot.role}, le joueur le mieux noté qui n'est pas déjà dans le HashSet des joueurs utilisés.`
+    `The greedy builder fills the spots in this order, taking the highest-scoring player for ${spot.role} who isn't already in the used-players HashSet. The lineup ScoutIQ shows comes from the exact builder, which tries every way to share the players across the 11 spots and keeps the best total.`,
+    `L'algorithme glouton remplit les postes dans cet ordre et prend, pour le poste ${spot.role}, le joueur le mieux noté qui n'est pas déjà dans le HashSet des joueurs utilisés. La composition affichée par ScoutIQ vient de l'algorithme exact, qui essaie toutes les façons de répartir les joueurs sur les 11 postes et garde le meilleur total.`
   ));
 
   const info = document.querySelector(".board-info");
