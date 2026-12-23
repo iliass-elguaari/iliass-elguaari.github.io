@@ -267,7 +267,7 @@
               <div class="pcard-body">
                 <p class="pcard-type"><span lang="en">Java · REST API</span><span lang="fr">Java · API REST</span></p>
                 <h4 class="pcard-name"><a class="pcard-link" href="#listings" data-level="listings">Listings API</a></h4>
-                <p class="pcard-desc"><span lang="en">A Spring Boot REST API on PostgreSQL with 7 endpoints and 85 tests.</span><span lang="fr">Une API REST Spring Boot sur PostgreSQL, avec 7 points d'accès et 85 tests.</span></p>
+                <p class="pcard-desc"><span lang="en">A Spring Boot REST API on PostgreSQL with 8 endpoints and 91 tests.</span><span lang="fr">Une API REST Spring Boot sur PostgreSQL, avec 8 points d'accès et 91 tests.</span></p>
                 <ul class="pcard-tags"><li>Spring Boot</li><li>PostgreSQL</li><li>JPA</li><li>MockMvc</li></ul>
                 <div class="pcard-actions"><span class="pcard-open" aria-hidden="true"><span lang="en">Open demo →</span><span lang="fr">Ouvrir la démo →</span></span><a class="pcard-code" href="https://github.com/iliass-elguaari/spring-boot-listings-api" target="_blank" rel="noopener"><span lang="en">Code ↗</span><span lang="fr">Code ↗</span></a></div>
               </div>
@@ -603,8 +603,8 @@
           <div class="case-grid">
             <div class="case-text">
               <ul class="stats stats--3">
-                <li><strong class="stat-num">7</strong><span class="stat-label"><span lang="en">endpoints</span><span lang="fr">points de terminaison</span></span></li>
-                <li><strong class="stat-num">85</strong><span class="stat-label"><span lang="en">tests</span><span lang="fr">tests</span></span></li>
+                <li><strong class="stat-num">8</strong><span class="stat-label"><span lang="en">endpoints</span><span lang="fr">points de terminaison</span></span></li>
+                <li><strong class="stat-num">91</strong><span class="stat-label"><span lang="en">tests</span><span lang="fr">tests</span></span></li>
                 <li><strong class="stat-num">3</strong><span class="stat-label"><span lang="en">core classes</span><span lang="fr">classes principales</span></span></li>
               </ul>
               <h4><span lang="en">What I built</span><span lang="fr">Ce que j'ai développé</span></h4>
@@ -614,7 +614,8 @@
                 <li><span lang="en">Search by address, filter by a rent range, minimum bedrooms and move-in date, sort by rent or newest, and page through results with the total in an X-Total-Count header.</span><span lang="fr">Recherche par adresse, filtres par fourchette de loyer, nombre minimum de chambres et date d'emménagement, tri par loyer ou par nouveauté, et pagination avec le total dans l'en-tête X-Total-Count.</span></li>
                 <li><span lang="en">A JPA entity mapped to a PostgreSQL table, with the filters built as Spring Data specifications that combine in one query.</span><span lang="fr">Une entité JPA associée à une table PostgreSQL, avec des filtres construits en spécifications Spring Data qui se combinent en une seule requête.</span></li>
                 <li><span lang="en">PATCH /listings/{id} changes only the fields you send, like just the rent. The result goes through the same checks as a new listing, and nothing is saved if one field is wrong.</span><span lang="fr">PATCH /listings/{id} ne change que les champs envoyés, comme le loyer seulement. Le résultat passe les mêmes vérifications qu'une nouvelle annonce, et rien n'est enregistré si un seul champ est invalide.</span></li>
-                <li><span lang="en">Every bad request gets 400 with one message per field, like a negative rent or a minimum rent above the maximum.</span><span lang="fr">Chaque requête invalide reçoit un 400 avec un message par champ, comme un loyer négatif ou un loyer minimum plus élevé que le maximum.</span></li>
+                <li><span lang="en">GET /listings/export downloads any search as a CSV file for Excel or Google Sheets. Addresses with commas are quoted, and a value starting with = + - or @ gets a ' in front so a spreadsheet can't run it as a formula.</span><span lang="fr">GET /listings/export télécharge n'importe quelle recherche en fichier CSV pour Excel ou Google Sheets. Les adresses avec des virgules sont entre guillemets, et une valeur qui commence par = + - ou @ reçoit un ' devant pour qu'un tableur ne puisse pas l'exécuter comme une formule.</span></li>
+                <li><span lang="en">Every bad request gets 400 with one message per field, like a missing or negative rent or a minimum rent above the maximum.</span><span lang="fr">Chaque requête invalide reçoit un 400 avec un message par champ, comme un loyer manquant ou négatif, ou un loyer minimum plus élevé que le maximum.</span></li>
                 <li><span lang="en">A web front end to search, filter, sort, add, edit and delete listings, with the rent range and average for the current filters. The live demo runs in a browser-only mode.</span><span lang="fr">Une interface web pour chercher, filtrer, trier, ajouter, modifier et supprimer des annonces, avec la fourchette et la moyenne des loyers pour les filtres choisis. La démo en ligne fonctionne dans un mode navigateur seulement.</span></li>
                 <li><span lang="en">Controller tests with @WebMvcTest and a mocked repository, so they run without a database.</span><span lang="fr">Des tests du contrôleur avec @WebMvcTest et un dépôt simulé, qui tournent donc sans base de données.</span></li>
               </ul>
@@ -642,6 +643,7 @@
                   <button type="button" data-route="7" aria-pressed="false"><span class="verb verb--get">GET</span>/listings?minRent=1200&amp;maxRent=1500</button>
                   <button type="button" data-route="8" aria-pressed="false"><span class="verb verb--get">GET</span>/listings?minRent=2000&amp;maxRent=1000</button>
                   <button type="button" data-route="9" aria-pressed="false"><span class="verb verb--get">GET</span>/listings/stats?maxRent=1500</button>
+                  <button type="button" data-route="12" aria-pressed="false"><span class="verb verb--get">GET</span>/listings/export?maxRent=1500&amp;sort=rent</button>
                   <button type="button" data-route="2" aria-pressed="false"><span class="verb verb--get">GET</span>/listings/1</button>
                   <button type="button" data-route="3" aria-pressed="false"><span class="verb verb--get">GET</span>/listings/99</button>
                   <button type="button" data-route="4" aria-pressed="false"><span class="verb verb--post">POST</span>/listings</button>

@@ -461,7 +461,8 @@ const API_ROUTES = [
   { status: "400 Bad Request", ok: false, body: '{ "errors": { "minRent": "minRent cannot be more than maxRent" } }', test: "getRejectsMinRentAboveMaxRent()" },
   { status: "200 OK", ok: true, body: '{\n  "count": 3,\n  "minRent": 900,\n  "maxRent": 1400,\n  "averageRent": 1083.33\n}', test: "statsSummarizeTheMatchingRents()" },
   { status: "200 OK", ok: true, request: '{ "monthlyRent": 1000 }', body: '{ "id": 1, "address": "75 Laurier Ave E", "monthlyRent": 1000, "bedrooms": 1 }', test: "patchChangesOnlyTheFieldsSent()" },
-  { status: "400 Bad Request", ok: false, request: '{ "address": "", "monthlyRent": -5 }', body: '{\n  "errors": {\n    "address": "address is required",\n    "monthlyRent": "monthlyRent cannot be negative"\n  }\n}', test: "patchUsesTheSameRulesAsPostAndSavesNothingWhenWrong()" }
+  { status: "400 Bad Request", ok: false, request: '{ "address": "", "monthlyRent": -5 }', body: '{\n  "errors": {\n    "address": "address is required",\n    "monthlyRent": "monthlyRent cannot be negative"\n  }\n}', test: "patchUsesTheSameRulesAsPostAndSavesNothingWhenWrong()" },
+  { status: "200 OK", ok: true, body: '// Content-Disposition: attachment; filename="listings.csv"\nid,address,monthlyRent,bedrooms,availableFrom,createdAt\n3,"45 Mann Ave, Ottawa",780,1,,\n2,200 Rideau St,1400,2,2027-01-01,', test: "exportGivesACsvFileWithTheSameSearch()" }
 ];
 
 function initApi() {
