@@ -358,8 +358,8 @@
                 <li lang="fr">Analyse l'équipe ligne par ligne (gardien, défense, milieu, attaque, adéquation globale), recommande un banc de 5 joueurs et la formation qui convient à l'effectif, et indique le poste le plus faible avec la note qui freine ce joueur.</li>
                 <li lang="en">Compares two players for a position and names the rating that makes the biggest difference for that role.</li>
                 <li lang="fr">Compare deux joueurs pour un poste et indique la note qui fait la plus grande différence pour ce rôle.</li>
-                <li lang="en">Saves and loads rosters as CSV. A row with a typo, like an unknown position or a rating outside 0–100, is skipped with its line number instead of being guessed. 54 automated checks.</li>
-                <li lang="fr">Sauvegarde et charge les effectifs en CSV. Une ligne avec une faute, comme un poste inconnu ou une note hors de 0 à 100, est ignorée avec son numéro de ligne au lieu d'être devinée. 54 vérifications automatisées.</li>
+                <li lang="en">Saves and loads rosters as CSV. A row with a typo, like an unknown position or a rating outside 0–100, is skipped with its line number instead of being guessed. Editing a player keeps any value you skip, and it asks before you exit or load over unsaved changes. 58 automated checks.</li>
+                <li lang="fr">Sauvegarde et charge les effectifs en CSV. Une ligne avec une faute, comme un poste inconnu ou une note hors de 0 à 100, est ignorée avec son numéro de ligne au lieu d'être devinée. Modifier un joueur garde chaque valeur qu'on saute, et le programme demande avant de quitter ou de charger par-dessus des changements non sauvegardés. 58 vérifications automatisées.</li>
               </ul>
 
               <h4><span lang="en">The 9 classes</span><span lang="fr">Les 9 classes</span></h4>
@@ -564,6 +564,8 @@
                 <p class="pipe-title orig"><span lang="en">Calendar export (.ics)</span><span lang="fr">Export calendrier (.ics)</span></p>
                 <ul class="badges">
                   <li class="badge-mine"><span lang="en">start-date fix</span><span lang="fr">date de départ corrigée</span></li>
+                  <li class="badge-mine"><span lang="en">re-import without duplicates</span><span lang="fr">réimport sans doublons</span></li>
+                  <li class="badge-mine"><span lang="en">warns about missing days</span><span lang="fr">signale les jours manquants</span></li>
                 </ul>
               </li>
             </ol>
@@ -616,7 +618,7 @@
                 <li><span lang="en">PATCH /listings/{id} changes only the fields you send, like just the rent. The result goes through the same checks as a new listing, and nothing is saved if one field is wrong.</span><span lang="fr">PATCH /listings/{id} ne change que les champs envoyés, comme le loyer seulement. Le résultat passe les mêmes vérifications qu'une nouvelle annonce, et rien n'est enregistré si un seul champ est invalide.</span></li>
                 <li><span lang="en">GET /listings/export downloads any search as a CSV file for Excel or Google Sheets. Addresses with commas are quoted, and a value starting with = + - or @ gets a ' in front so a spreadsheet can't run it as a formula.</span><span lang="fr">GET /listings/export télécharge n'importe quelle recherche en fichier CSV pour Excel ou Google Sheets. Les adresses avec des virgules sont entre guillemets, et une valeur qui commence par = + - ou @ reçoit un ' devant pour qu'un tableur ne puisse pas l'exécuter comme une formule.</span></li>
                 <li><span lang="en">Every bad request gets 400 with one message per field, like a missing or negative rent or a minimum rent above the maximum.</span><span lang="fr">Chaque requête invalide reçoit un 400 avec un message par champ, comme un loyer manquant ou négatif, ou un loyer minimum plus élevé que le maximum.</span></li>
-                <li><span lang="en">A web front end to search, filter, sort, add, edit and delete listings, with the rent range and average for the current filters. The live demo runs in a browser-only mode.</span><span lang="fr">Une interface web pour chercher, filtrer, trier, ajouter, modifier et supprimer des annonces, avec la fourchette et la moyenne des loyers pour les filtres choisis. La démo en ligne fonctionne dans un mode navigateur seulement.</span></li>
+                <li><span lang="en">A web front end to search, filter, sort, add, edit and delete listings, with the rent range and average for the current filters and a Download CSV button. The live demo runs in a browser-only mode.</span><span lang="fr">Une interface web pour chercher, filtrer, trier, ajouter, modifier et supprimer des annonces, avec la fourchette et la moyenne des loyers pour les filtres choisis et un bouton Télécharger en CSV. La démo en ligne fonctionne dans un mode navigateur seulement.</span></li>
                 <li><span lang="en">Controller tests with @WebMvcTest and a mocked repository, so they run without a database.</span><span lang="fr">Des tests du contrôleur avec @WebMvcTest et un dépôt simulé, qui tournent donc sans base de données.</span></li>
               </ul>
               <h4><span lang="en">The 3 classes</span><span lang="fr">Les 3 classes</span></h4>
