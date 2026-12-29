@@ -339,7 +339,7 @@
               </div>
 
               <ul class="stats">
-                <li><strong class="stat-num">9</strong><span class="stat-label"><span lang="en">classes</span><span lang="fr">classes</span></span></li>
+                <li><strong class="stat-num">10</strong><span class="stat-label"><span lang="en">classes</span><span lang="fr">classes</span></span></li>
                 <li><strong class="stat-num">12</strong><span class="stat-label"><span lang="en">positions</span><span lang="fr">postes</span></span></li>
                 <li><strong class="stat-num">6</strong><span class="stat-label"><span lang="en">ratings</span><span lang="fr">notes</span></span></li>
                 <li><strong class="stat-num">3</strong><span class="stat-label"><span lang="en">formations</span><span lang="fr">formations</span></span></li>
@@ -358,16 +358,19 @@
                 <li lang="fr">Analyse l'équipe ligne par ligne (gardien, défense, milieu, attaque, adéquation globale), recommande un banc de 5 joueurs et la formation qui convient à l'effectif, et indique le poste le plus faible avec la note qui freine ce joueur.</li>
                 <li lang="en">Compares two players for a position and names the rating that makes the biggest difference for that role.</li>
                 <li lang="fr">Compare deux joueurs pour un poste et indique la note qui fait la plus grande différence pour ce rôle.</li>
-                <li lang="en">Saves and loads rosters as CSV. A row with a typo, like an unknown position or a rating outside 0–100, is skipped with its line number instead of being guessed. Editing a player keeps any value you skip, and it asks before you exit or load over unsaved changes. 58 automated checks.</li>
-                <li lang="fr">Sauvegarde et charge les effectifs en CSV. Une ligne avec une faute, comme un poste inconnu ou une note hors de 0 à 100, est ignorée avec son numéro de ligne au lieu d'être devinée. Modifier un joueur garde chaque valeur qu'on saute, et le programme demande avant de quitter ou de charger par-dessus des changements non sauvegardés. 58 vérifications automatisées.</li>
+                <li lang="en">Shows a depth chart with the top 3 players for every position, and warns where the squad has no real backup, like a team with only one keeper.</li>
+                <li lang="fr">Affiche une feuille de profondeur avec les 3 meilleurs joueurs à chaque poste, et signale les postes sans vraie doublure, comme une équipe avec un seul gardien.</li>
+                <li lang="en">Saves and loads rosters as CSV. A row with a typo, like an unknown position or a rating outside 0–100, is skipped with its line number instead of being guessed. Editing a player keeps any value you skip, and it asks before you exit or load over unsaved changes. 67 automated checks.</li>
+                <li lang="fr">Sauvegarde et charge les effectifs en CSV. Une ligne avec une faute, comme un poste inconnu ou une note hors de 0 à 100, est ignorée avec son numéro de ligne au lieu d'être devinée. Modifier un joueur garde chaque valeur qu'on saute, et le programme demande avant de quitter ou de charger par-dessus des changements non sauvegardés. 67 vérifications automatisées.</li>
               </ul>
 
-              <h4><span lang="en">The 9 classes</span><span lang="fr">Les 9 classes</span></h4>
+              <h4><span lang="en">The 10 classes</span><span lang="fr">Les 10 classes</span></h4>
               <ul class="chips">
                 <li class="chip chip--mono">Player</li>
                 <li class="chip chip--mono">OptimalLineupGenerator</li>
                 <li class="chip chip--mono">LineupGenerator <span class="chip-to"><span lang="en">greedy</span><span lang="fr">glouton</span></span></li>
                 <li class="chip chip--mono">FormationAdvisor</li>
+                <li class="chip chip--mono">DepthChart</li>
                 <li class="chip chip--mono">Formation</li>
                 <li class="chip chip--mono">TeamAnalyzer</li>
                 <li class="chip chip--mono">PlayerFileManager</li>
